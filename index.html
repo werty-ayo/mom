@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Любимой маме 💐</title>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;500;700&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Comfortaa', cursive, sans-serif;
+    background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 40%, #ffd6e8 100%);
+    color: #6b3a5b;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  .hearts-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .hearts-bg span {
+    position: absolute; bottom: -50px; font-size: 24px;
+    animation: floatUp linear infinite; opacity: 0.6;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  section {
+    position: relative; z-index: 1;
+    padding: 60px 20px; max-width: 900px; margin: 0 auto;
+  }
+
+  /* --- ГЛАВНЫЙ ЭКРАН --- */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+  }
+  .hero .badge {
+    font-size: 1rem; letter-spacing: 3px; text-transform: uppercase;
+    color: #d16ba5; margin-bottom: 20px; animation: fadeDown 1.2s ease;
+  }
+  .hero h1 {
+    font-family: 'Marck Script', cursive;
+    font-size: clamp(3rem, 10vw, 6rem);
+    color: #c2185b; line-height: 1.1;
+    text-shadow: 2px 4px 0 rgba(255,255,255,0.6);
+    animation: fadeDown 1.4s ease;
+  }
+  .hero p {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    margin-top: 25px; max-width: 550px; line-height: 1.6;
+    animation: fadeDown 1.6s ease;
+  }
+  .scroll-hint { margin-top: 50px; font-size: 2rem; animation: bounce 2s infinite; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(12px); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* --- БЛОК "ЗА ВСЁ" --- */
+  .section-title {
+    font-family: 'Marck Script', cursive;
+    font-size: clamp(2rem, 6vw, 3rem);
+    text-align: center; color: #c2185b; margin-bottom: 40px;
+  }
+
+  .for-all {
+    background: rgba(255,255,255,0.72);
+    border-radius: 28px;
+    padding: 45px 30px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(194,24,91,0.15);
+    backdrop-filter: blur(6px);
+  }
+
+  .for-all .big-word {
+    font-family: 'Marck Script', cursive;
+    font-size: clamp(2.6rem, 9vw, 4.5rem);
+    color: #c2185b;
+    line-height: 1.15;
+    margin-bottom: 25px;
+    display: block;
+  }
+
+  .for-all p {
+    font-size: clamp(1rem, 3vw, 1.15rem);
+    line-height: 1.8;
+    max-width: 640px;
+    margin: 0 auto 18px;
+  }
+
+  .for-all .list {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 12px; margin-top: 30px;
+  }
+  .for-all .list span {
+    background: #fff;
+    border: 1.5px solid #f8bbd0;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    color: #ad1457;
+    box-shadow: 0 4px 12px rgba(240,98,146,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .for-all .list span:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(240,98,146,0.3);
+  }
+
+  /* --- ПОСЛАНИЕ В КОНВЕРТЕ --- */
+  .envelope-section { text-align: center; }
+  .envelope {
+    max-width: 620px; margin: 0 auto;
+    background: #fffafd;
+    border: 2px dashed #f06292;
+    border-radius: 18px;
+    padding: 40px 30px;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    box-shadow: 0 10px 30px rgba(240,98,146,0.15);
+  }
+  .envelope:hover {
+    transform: scale(1.01); border-color: #c2185b;
+  }
+  .envelope .seal {
+    font-size: 3rem; display: block; margin-bottom: 10px;
+    transition: transform 0.5s ease;
+  }
+  .envelope.opened .seal { transform: rotate(20deg) scale(1.1); }
+  .envelope .hint {
+    color: #d16ba5; font-size: 0.9rem; letter-spacing: 1px;
+  }
+  .envelope .letter {
+    max-height: 0; overflow: hidden; opacity: 0;
+    transition: max-height 0.8s ease, opacity 0.8s ease;
+  }
+  .envelope.opened .letter {
+    max-height: 900px; opacity: 1; margin-top: 25px;
+  }
+  .letter p {
+    font-family: 'Marck Script', cursive;
+    font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+    line-height: 1.8; color: #6b3a5b; margin-bottom: 16px;
+  }
+  .letter .signature {
+    text-align: right; color: #c2185b; font-size: 1.3rem;
+  }
+
+  /* --- ФИНАЛ --- */
+  .final { text-align: center; padding-bottom: 80px; }
+  .final h2 {
+    font-family: 'Marck Script', cursive;
+    font-size: clamp(2.2rem, 7vw, 3.5rem);
+    color: #c2185b; margin-bottom: 20px;
+  }
+  .final p {
+    font-size: 1.1rem; max-width: 600px;
+    margin: 0 auto; line-height: 1.7;
+  }
+  .final .heart {
+    font-size: 4rem; display: inline-block;
+    margin-top: 30px; animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  .petal-btn {
+    margin-top: 30px; padding: 14px 34px;
+    border: none; border-radius: 50px;
+    background: linear-gradient(135deg, #f06292, #c2185b);
+    color: #fff; font-family: 'Comfortaa', cursive;
+    font-size: 1rem; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(194,24,91,0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .petal-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(194,24,91,0.5);
+  }
+
+  @media (max-width: 480px) {
+    section { padding: 40px 16px; }
+    .for-all { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Фоновые сердечки -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- Главный экран -->
+<section class="hero">
+  <div class="badge">С Днём Матери</div>
+  <h1>Моя любимая мама</h1>
+  <p>Самому дорогому человеку на свете — эти слова, эти чувства и этот маленький сайт. Спасибо, что ты есть. 💖</p>
+  <div class="scroll-hint">🌸</div>
+</section>
+
+<!-- Блок "За всё" -->
+<section>
+  <h2 class="section-title">Я люблю тебя…</h2>
+  <div class="for-all">
+    <span class="big-word">За всё</span>
+    <p>Не за что-то конкретное, не за отдельные поступки, — а просто за то, что ты есть. За то, что ты — моя мама.</p>
+    <p>За твою заботу и терпение, за смех и мудрость, за объятия и вкус детства. За то, что ты всегда рядом — и в радости, и в трудные дни.</p>
+    <p>За твою любовь, которая не требует ничего взамен. Я люблю тебя за всё — и даже не знаю, как это уместить в слова.</p>
+    <div class="list">
+      <span>🤗 за объятия</span>
+      <span>🍲 за вкус дома</span>
+      <span>💬 за советы</span>
+      <span>🌙 за терпение</span>
+      <span>😂 за смех</span>
+      <span>💪 за силу</span>
+      <span>✨ за доброту</span>
+      <span>❤️ просто за то, что ты есть</span>
+    </div>
+  </div>
+</section>
+
+<!-- Письмо -->
+<section class="envelope-section">
+  <h2 class="section-title">Письмо для тебя</h2>
+  <div class="envelope" id="envelope">
+    <span class="seal">💌</span>
+    <div class="hint">Нажми, чтобы открыть письмо</div>
+    <div class="letter">
+      <p>Дорогая мама!</p>
+      <p>Иногда так сложно подобрать слова, чтобы сказать всё, что я чувствую. Но сегодня я попробую.</p>
+      <p>Спасибо тебе за каждый день, за каждую улыбку, за то, что ты никогда не сдаёшься. Ты — мой пример, моя опора и мой самый близкий человек.</p>
+      <p>Прости меня за минуты, когда я бывал(а) резким(ой) или невнимательным(ой). Ты всегда заслуживаешь только самого лучшего.</p>
+      <p>Я тебя очень-очень люблю. За всё. Больше, чем можно уместить в словах.</p>
+      <p class="signature">Твой(я) любящий(ая) ребёнок ❤️</p>
+    </div>
+  </div>
+</section>
+
+<!-- Финал -->
+<section class="final">
+  <h2>С праздником, мамочка!</h2>
+  <p>Ты — самое дорогое, что у меня есть. Пусть каждый твой день будет наполнен радостью, здоровьем и любовью.</p>
+  <div class="heart">💖</div>
+  <br>
+  <button class="petal-btn" id="surpriseBtn">Нажми для сюрприза 🎁</button>
+</section>
+
+<script>
+  // --- Фоновые сердечки ---
+  const heartsBg = document.getElementById('heartsBg');
+  const symbols = ['💗', '💖', '🌸', '💐', '🌷', '💕', '✨'];
+  for (let i = 0; i < 22; i++) {
+    const span = document.createElement('span');
+    span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    span.style.left = Math.random() * 100 + '%';
+    span.style.fontSize = (16 + Math.random() * 22) + 'px';
+    span.style.animationDuration = (8 + Math.random() * 10) + 's';
+    span.style.animationDelay = (Math.random() * 10) + 's';
+    heartsBg.appendChild(span);
+  }
+
+  // --- Конверт ---
+  const envelope = document.getElementById('envelope');
+  envelope.addEventListener('click', () => {
+    envelope.classList.toggle('opened');
+    const hint = envelope.querySelector('.hint');
+    hint.textContent = envelope.classList.contains('opened')
+      ? 'Нажми, чтобы закрыть'
+      : 'Нажми, чтобы открыть письмо';
+  });
+
+  // --- Сюрприз ---
+  const btn = document.getElementById('surpriseBtn');
+  const messages = [
+    'Я люблю тебя за всё! 💐',
+    'Ты — лучшая мама на свете. ❤️',
+    'Спасибо, что ты всегда рядом. ✨',
+    'За всё, за всё, за всё — спасибо тебе! 💖',
+    'Ты — моя гордость и вдохновение. 🌷'
+  ];
+
+  btn.addEventListener('click', () => {
+    const msg = messages[Math.floor(Math.random() * messages.length)];
+    for (let i = 0; i < 15; i++) createFloatingHeart();
+    alert(msg);
+  });
+
+  function createFloatingHeart() {
+    const h = document.createElement('span');
+    h.textContent = ['💖','💗','🌸','✨'][Math.floor(Math.random()*4)];
+    h.style.position = 'fixed';
+    h.style.left = (window.innerWidth / 2) + 'px';
+    h.style.top = (window.innerHeight / 2) + 'px';
+    h.style.fontSize = (20 + Math.random() * 25) + 'px';
+    h.style.pointerEvents = 'none';
+    h.style.zIndex = 9999;
+    h.style.transition = 'transform 1.5s ease-out, opacity 1.5s ease-out';
+    document.body.appendChild(h);
+
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 100 + Math.random() * 300;
+    const x = Math.cos(angle) * dist;
+    const y = Math.sin(angle) * dist - 100;
+
+    requestAnimationFrame(() => {
+      h.style.transform = `translate(${x}px, ${y}px) rotate(${Math.random()*360}deg)`;
+      h.style.opacity = '0';
+    });
+
+    setTimeout(() => h.remove(), 1600);
+  }
+</script>
+</body>
+</html>
